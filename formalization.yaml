@@ -1,29 +1,118 @@
-version: 1
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
 project:
-  name: "Littlewood's L(1, χ) Bounds and Effective Imaginary Quadratic Class Number Lower Bound via GRH"
+  name: "Littlewood's L(1, χ) Bounds and Effective Imaginary Quadratic Class Number Lower Bound under GRH"
   description: >-
-    Self-contained pure-Mathlib Lean 4 (v4.35.0, Mathlib 56a00585) formalization of Littlewood's
-    (1928) sharp two-sided GRH bounds c₁ / log log q ≤ ‖L(1, χ)‖ ≤ c₂ log log q (for all q ≥ 3,
-    χ ≠ 1) and the effective imaginary quadratic class number lower bound
-    h_K ≥ c √|discr K| / log log |discr K| for every imaginary quadratic field K, reduced verbatim
-    to DirichletLNonvanishingRightOfHalf (lsernau/grh-lean@72fead10, audited at
-    https://math.mit.edu/~drew/shortgrh/).
-  license: Apache-2.0
-authors:
-  - name: "Magicalliuning"
-    github: "Magicalliuning"
+    Self-contained pure-Mathlib Lean 4 formalization of Littlewood's (1928) sharp two-sided GRH
+    bounds c₁ / log log q ≤ ‖L(1, χ)‖ ≤ c₂ log log q (for all q ≥ 3 and non-principal χ mod q)
+    and the effective imaginary quadratic field class number lower bound
+    h_K ≥ c √|discr K| / log log |discr K| for every imaginary quadratic field K, conditioned
+    explicitly on DirichletLNonvanishingRightOfHalf. Includes a complete pure-Mathlib proof of
+    the Dedekind zeta factorization ζ_K(s) = ζ(s) L(s, χ_K) for every imaginary quadratic field K
+    across all discriminant congruences mod 4 and mod 8, combined with Mathlib's analytic class
+    number formula.
+  authors:
+    - "Magicalliuning"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Magicalliuning"
+
 classification:
   arxiv:
-    - math.NT
+    - "math.NT"
   msc2020:
     - "11M20"
     - "11R29"
     - "11R42"
+
+sources:
+  - title: "On the class-number of the corpus P(sqrt(-k))"
+    authors:
+      - "J. E. Littlewood"
+    id: "https://doi.org/10.1112/plms/s2-27.1.358"
+    type: "paper"
+    location: "Proc. London Math. Soc. (2) 27 (1928), 358-372"
+    relationship: "formalizes"
+    note: >-
+      Formalizes the two-sided GRH bounds on L(1, χ) (up to explicit absolute constants c₁, c₂)
+      and the resulting effective lower bound on class numbers of imaginary quadratic fields
+      (without optimizing Littlewood's sharp leading constants e^γ / (2) and 2 e^γ).
+
 related_formalizations:
-  - name: "lsernau/grh-lean (grh-compact)"
-    url: "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Main.lean"
-    relationship: builds-on
+  - id: "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Main.lean"
+    relationship: "builds-on"
+    note: >-
+      GRHDownstream.DirichletLNonvanishingRightOfHalf is definitionally identical (rfl) to
+      DirichletLNonvanishingRightOfHalf in lsernau/grh-lean (grh-compact/src/Statements.lean),
+      proved unconditionally by LFunction_ne_zero_of_half_lt_re and independently audited at
+      https://math.mit.edu/~drew/shortgrh/.
+
+status:
+  scope: >-
+    Proves both Littlewood's two-sided L(1, χ) bounds for all q ≥ 3, χ ≠ 1 and the effective
+    imaginary quadratic field class number lower bound for all imaginary quadratic fields K,
+    conditioned explicitly on GRHDownstream.DirichletLNonvanishingRightOfHalf, with zero sorry
+    and zero custom axioms. Does not prove the sharp asymptotic constants (2 e^γ and π^2/(12 e^γ))
+    or re-prove GRH itself.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "GRHDownstream.littlewood_LFunction_one_bounds_of_GRH"
+      file: "GRHDownstream/C06_LittlewoodClassNumber.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+    - declaration: "GRHDownstream.imaginary_quadratic_classNumber_lower_bound_of_GRH"
+      file: "GRHDownstream/C06_LittlewoodClassNumber.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+
 automation:
   methods:
-    - ai-assisted
-  notes: "Lean 4.35.0 proof verified with -DwarningAsError=true -DautoImplicit=false and #guard_msgs axiom audit."
+    - method: "agent"
+      models:
+        - "gemini-4-neon-xhigh"
+      framework: "Antigravity"
+      tool_setup: "AI-assisted Lean 4 formalization with Lean 4.35.0 kernel, lake comparator, NanoDa, and con-ron verification."
+  notes: "Human-directed specification, audit, and verification with AI-assisted Lean proof construction."
+
+fidelity:
+  divergences: >-
+    Establishes existential positive absolute constants c₁, c₂, c rather than Littlewood's
+    sharp asymptotic constants involving e^γ, and takes GRH explicitly as a Prop hypothesis.
+
+review:
+  status: "author-verified"
+  notes: >-
+    Verified locally with scripts/check-lean-sources.py, formalization.yaml v0.4 JSON schema,
+    Lean 4.35.0 (-DwarningAsError=true -DautoImplicit=false), and lake comparator with NanoDa
+    and con-ron external kernels.
+
+alignment:
+  namespace: "GRHDownstream"
+  statements:
+    - source: "Littlewood (1928), L(1, χ) bounds under GRH"
+      lean: "GRHDownstream.littlewood_LFunction_one_bounds_of_GRH"
+      module: "Challenge"
+      status: "proved"
+      note: "All moduli q ≥ 3 and all non-principal characters χ mod q (primitive or imprimitive)."
+    - source: "Littlewood (1928), imaginary quadratic class number lower bound under GRH"
+      lean: "GRHDownstream.imaginary_quadratic_classNumber_lower_bound_of_GRH"
+      module: "Challenge"
+      status: "proved"
+      note: "All imaginary quadratic fields K (finrank ℚ K = 2, IsTotallyComplex K)."
+
+acknowledgements: >-
+  Built on Mathlib4; GRH hypothesis aligned with lsernau/grh-lean.

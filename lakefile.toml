@@ -1,6 +1,6 @@
 name = "littlewood-class-number-grh-lean"
 version = "0.1.0"
-defaultTargets = ["GRHDownstream", "Audit"]
+defaultTargets = ["GRHDownstream", "Challenge", "Solution"]
 
 [leanOptions]
 autoImplicit = false
@@ -23,4 +23,9 @@ roots = [
 ]
 
 [[lean_lib]]
-name = "Audit"
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

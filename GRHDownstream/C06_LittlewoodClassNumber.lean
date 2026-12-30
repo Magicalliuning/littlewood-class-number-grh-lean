@@ -1,5 +1,7 @@
-import GRHDownstream.DirichletLBounds
-import GRHDownstream.QuadraticDedekind
+module
+
+public import GRHDownstream.DirichletLBounds
+public import GRHDownstream.QuadraticDedekind
 
 /-!
 # Target C06: Littlewood (1928) GRH sharp bounds on `L(1, χ)` and effective imaginary quadratic
@@ -17,6 +19,9 @@ class number lower bound
    (`Module.finrank ℚ K = 2`, `NumberField.IsTotallyComplex K`),
    `c * √|discr K| / log (log |discr K|) ≤ classNumber K`.
 -/
+
+@[expose] public section
+
 
 open NumberField Filter Topology Complex Real
 open scoped Real

@@ -1,9 +1,11 @@
-import Mathlib.NumberTheory.NumberField.Discriminant.Basic
-import Mathlib.NumberTheory.NumberField.CMField
-import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
-import Mathlib.NumberTheory.LegendreSymbol.ZModChar
-import Mathlib.NumberTheory.DirichletCharacter.Basic
-import Mathlib.Data.ZMod.Basic
+module
+
+public import Mathlib.NumberTheory.NumberField.Discriminant.Basic
+public import Mathlib.NumberTheory.NumberField.CMField
+public import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
+public import Mathlib.NumberTheory.LegendreSymbol.ZModChar
+public import Mathlib.NumberTheory.DirichletCharacter.Basic
+public import Mathlib.Data.ZMod.Basic
 
 /-!
 # Integral basis, fundamental discriminant, and Kronecker character of imaginary quadratic fields
@@ -16,6 +18,9 @@ For every imaginary quadratic field `K` (`Module.finrank ℚ K = 2`, `IsTotallyC
 3. Existence of the non-principal Kronecker character `χ : DirichletCharacter ℂ d.natAbs`
    matching `legendreSym p d` for all odd primes `p` and `0 / 1 / -1` at `p = 2`.
 -/
+
+@[expose] public section
+
 
 open NumberField Complex Polynomial
 open scoped BigOperators NumberTheorySymbols

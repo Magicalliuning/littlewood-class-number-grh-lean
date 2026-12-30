@@ -1,7 +1,9 @@
-import Mathlib.Analysis.Complex.Schwarz
-import Mathlib.Analysis.Complex.Hadamard
-import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+module
+
+public import Mathlib.Analysis.Complex.Schwarz
+public import Mathlib.Analysis.Complex.Hadamard
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 /-!
 # Complex analytic bounds: Borel–Carathéodory, Cauchy derivative, and Hadamard three-circles
@@ -11,6 +13,9 @@ Schwarz lemma (`Complex.dist_le_div_mul_dist_of_mapsTo_ball`,
 `Complex.norm_deriv_le_div_of_mapsTo_ball`) and Hadamard three-lines theorem
 (`Complex.HadamardThreeLines.norm_le_interp_of_mem_verticalClosedStrip'`).
 -/
+
+@[expose] public section
+
 
 open Complex Metric Set Filter
 

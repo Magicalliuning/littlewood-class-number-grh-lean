@@ -1,12 +1,14 @@
-import GRHDownstream.ComplexBounds
-import Mathlib.Analysis.Complex.HasPrimitives
-import Mathlib.Analysis.Complex.LocallyUniformLimit
-import Mathlib.Analysis.Analytic.IsolatedZeros
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.NumberTheory.DirichletCharacter.Bounds
-import Mathlib.NumberTheory.LSeries.DirichletContinuation
-import Mathlib.NumberTheory.LSeries.Nonvanishing
-import Mathlib.NumberTheory.EulerProduct.DirichletLSeries
+module
+
+public import GRHDownstream.ComplexBounds
+public import Mathlib.Analysis.Complex.HasPrimitives
+public import Mathlib.Analysis.Complex.LocallyUniformLimit
+public import Mathlib.Analysis.Analytic.IsolatedZeros
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.NumberTheory.DirichletCharacter.Bounds
+public import Mathlib.NumberTheory.LSeries.DirichletContinuation
+public import Mathlib.NumberTheory.LSeries.Nonvanishing
+public import Mathlib.NumberTheory.EulerProduct.DirichletLSeries
 
 /-!
 # Littlewood (1928) GRH bounds on `L(σ, χ)` and `(L'/L)(σ, χ)`
@@ -22,6 +24,9 @@ we prove:
    `c₁ / log (log q) ≤ ‖χ.LFunction σ‖ ≤ c₂ * log (log q)` for all `q ≥ 3`, `χ ≠ 1`, and
    `σ ∈ [1, min 2 (1 + 1 / log (log q))]`.
 -/
+
+@[expose] public section
+
 
 open Complex Metric Set Filter Finset ArithmeticFunction
 open scoped BigOperators Topology

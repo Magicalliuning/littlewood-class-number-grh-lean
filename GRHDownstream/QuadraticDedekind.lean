@@ -1,9 +1,11 @@
-import GRHDownstream.QuadraticBasis
-import Mathlib.NumberTheory.NumberField.DedekindZeta
-import Mathlib.NumberTheory.LSeries.DirichletContinuation
-import Mathlib.NumberTheory.LSeries.Convolution
-import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
-import Mathlib.RingTheory.Ideal.Norm.AbsNorm
+module
+
+public import GRHDownstream.QuadraticBasis
+public import Mathlib.NumberTheory.NumberField.DedekindZeta
+public import Mathlib.NumberTheory.LSeries.DirichletContinuation
+public import Mathlib.NumberTheory.LSeries.Convolution
+public import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
+public import Mathlib.RingTheory.Ideal.Norm.AbsNorm
 
 /-!
 # Quadratic Dedekind zeta factorization for all imaginary quadratic fields
@@ -15,6 +17,9 @@ Using the integral basis `{1, ω}` and Kronecker character `χ` from `QuadraticB
 3. Dedekind zeta factorization `NumberField.dedekindZeta K s = riemannZeta s * χ.LFunction s` for
    all real `s > 1` via `LSeries_convolution'`.
 -/
+
+@[expose] public section
+
 
 open NumberField Ideal Complex
 open scoped BigOperators

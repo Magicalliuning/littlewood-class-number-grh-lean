@@ -1,14 +1,14 @@
 {
-  "name": "littlewood-class-number-grh-lean",
-  "toolchain": "leanprover/lean4:v4.35.0",
-  "target_module": "Audit",
-  "declarations": [
-    "Audit.littlewood_LFunction_one_bounds",
-    "Audit.imaginary_quadratic_classNumber_lower_bound"
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "GRHDownstream.littlewood_LFunction_one_bounds_of_GRH",
+    "GRHDownstream.imaginary_quadratic_classNumber_lower_bound_of_GRH"
   ],
-  "allowed_axioms": [
+  "definition_names": [],
+  "permitted_axioms": [
     "propext",
-    "Classical.choice",
-    "Quot.sound"
+    "Quot.sound",
+    "Classical.choice"
   ]
 }
