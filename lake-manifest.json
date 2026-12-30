@@ -111,7 +111,7 @@
       "configFile": "lakefile.toml"
     }
   ],
-  "name": "littlewood-class-number-grh-lean",
+  "name": "littlewood_class_number_grh_lean",
   "lakeDir": ".lake",
   "fixedToolchain": false
 }
