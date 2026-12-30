@@ -1,0 +1,14 @@
+{
+  "name": "littlewood-class-number-grh-lean",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "target_module": "Audit",
+  "declarations": [
+    "Audit.littlewood_LFunction_one_bounds",
+    "Audit.imaginary_quadratic_classNumber_lower_bound"
+  ],
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
